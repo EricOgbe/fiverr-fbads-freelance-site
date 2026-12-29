@@ -12,3 +12,106 @@
 @media(max-width:900px){.hero-grid{gap:35px}.hero h1{font-size:50px}.about-grid,.showcase-grid{gap:55px}.faq-grid{gap:55px}.nav-links{gap:20px}}
 @media(max-width:700px){.container{width:min(100% - 38px,540px)}.section{padding:76px 0}.nav-wrap{height:68px}.menu-toggle{display:flex;flex-direction:column;gap:5px;border:0;background:transparent;padding:10px;cursor:pointer}.menu-toggle span{width:22px;height:2px;background:#fff;transition:transform .2s}.menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}.nav-links{display:none;position:absolute;left:0;right:0;top:68px;padding:20px 22px 25px;background:#101827;border-bottom:1px solid #ffffff20;flex-direction:column;align-items:stretch;gap:18px}.nav-links.open{display:flex}.nav-links>a:not(.button){padding:4px 0}.nav-cta{align-self:flex-start}.hero{padding:67px 0 25px}.hero-grid{grid-template-columns:1fr;gap:35px}.hero h1{font-size:clamp(42px,12vw,57px)}.hero-intro{font-size:14px}.hero-proof{flex-wrap:wrap;font-size:10px}.hero-visual{padding-left:10px;margin:0 10px}.floating-note{left:-17px;bottom:15px;padding:10px 13px}.hero-bottom{margin-top:42px;font-size:8px;gap:10px}.intro-grid{grid-template-columns:1fr;gap:10px}.intro{padding:65px 0}.intro h2,.section-light h2{font-size:37px}.section-heading{display:block;margin-bottom:30px}.section-heading>p{margin-top:17px}.service-grid{grid-template-columns:1fr}.service-card{min-height:0}.showcase-grid,.about-grid,.faq-grid{grid-template-columns:1fr;gap:45px}.showcase-image{margin:0 12px 10px 0}.showcase h2{font-size:42px}.center-heading h2{font-size:41px}.steps{grid-template-columns:1fr;gap:30px}.steps:before{left:22px;right:auto;top:20px;bottom:20px;border-top:0;border-left:1px dashed #cbd1c4}.step{padding:4px 0 0 65px;min-height:55px}.step-index{left:0}.about-visual{max-width:340px;margin:auto}.about-card{right:-12px}.about h2{font-size:40px}.faq-grid{gap:25px}.final-cta{padding:78px 0}.final-cta h2{font-size:42px}.footer-top{align-items:flex-start;flex-direction:column;gap:12px}.footer-top>p{margin:0}.footer-bottom{gap:15px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* =========================================
+   OSAS MEDIA - IMAGE DISPLAY IMPROVEMENTS
+   ========================================= */
+
+/* HERO IMAGE */
+.visual-frame {
+    overflow: hidden;
+    background: #17243a;
+}
+
+.visual-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    max-height: 540px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 14px;
+}
+
+/* SHOWCASE IMAGE */
+.showcase-image {
+    overflow: visible;
+    background: transparent;
+}
+
+.showcase-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    max-height: 540px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 14px;
+    background: #17243a;
+}
+
+/* PERSONAL PORTRAIT */
+.about-photo {
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #202d40;
+    border: 1px solid #ffffff20;
+}
+
+.about-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 15px;
+}
+
+/* ABOUT SECTION */
+.about-visual {
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+}
+
+/* KEEP THE NAME CARD */
+.about-card {
+    z-index: 2;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .visual-frame img,
+    .showcase-image img {
+        max-height: 460px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+    .visual-frame img,
+    .showcase-image img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+    }
+
+    .about-visual {
+        max-width: 340px;
+        margin: auto;
+    }
+
+    .about-photo img {
+        max-height: none;
+    }
+
+    .floating-note {
+        max-width: 90%;
+    }
+}
